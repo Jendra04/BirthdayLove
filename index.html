@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* BINTANG */
+.star{
+    position:fixed;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+input{
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:#ff4e78;
+    color:white;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+/* MAIN */
+#main{
+    display:none;
+    padding:40px 20px;
+}
+
+.photo{
+    width:250px;
+    height:250px;
+    margin:20px auto;
+    border-radius:20px;
+    overflow:hidden;
+}
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* CINRING */
+#ring{
+    font-size:50px;
+    display:none;
+    animation:fadeIn 3s ease-in-out forwards;
+}
+
+/* HEART */
+.heart{
+    position:fixed;
+    top:-10px;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{ transform:translateY(110vh);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="passwordScreen">
+    <h2>Masukkan Nama Panggilan Kamu ❤️</h2>
+    <input type="password" id="pass">
+    <button onclick="checkPass()">Buka</button>
+</div>
+
+<div id="main">
+    <h1>Selamat Ulang Tahun Sayang 🎂❤️</h1>
+
+    <h3 id="countdown"></h3>
+
+    <div class="photo">
+        <img id="slide" src="foto1.jpg">
+    </div>
+
+    <p> Aku cuma mau bilang aku bersyukur banget kamu lahir ke dunia ini. Karena kalau kamu nggak ada, mungkin hidupku nggak akan seindah sekarang. Sejak kenal kamu, semuanya terasa beda. Lebih berwarna, lebih hangat, dan entah kenapa lebih tenang. Aku suka caramu tertawa, caramu cerita panjang lebar tentang hal-hal kecil, bahkan caramu ngambek yang kadang bikin gemas. Kamu itu bukan cuma pacarku, kamu sudah jadi bagian penting dari hidupku. Di umur kamu yang sekarang, aku cuma berharap kamu selalu bahagia. Semoga semua yang kamu impikan pelan-pelan tercapai. Semoga kamu selalu diberi kesehatan, rezeki yang lancar, dan hati yang kuat menghadapi apa pun. Terima kasih sudah sabar sama aku. Terima kasih sudah tetap milih aku setiap hari. Aku mungkin nggak selalu pandai ngomong romantis, tapi satu hal yang pasti: aku sayang banget sama kamu❤️❤️❤️❤️.    </p>
+
+    <p>
+    </p>
+
+    <p><b>Semoga tahun ini jadi tahun yang penuh cerita indah — dan semoga aku tetap ada di setiap cerita itu ❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️
+</b></p>
+
+    <div id="ring">💍</div>
+</div>
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// GANTI PASSWORD DI SINI
+var correctPassword="Ningrum";
+
+// GANTI TANGGAL ULTAH (tahun,bulan-1,tanggal,jam)
+var birthday=new Date(2026,2,5,1.00,0,0);
+
+function checkPass(){
+    var input=document.getElementById("pass").value;
+    if(input===correctPassword){
+        document.getElementById("passwordScreen").style.display="none";
+        document.getElementById("main").style.display="block";
+        document.getElementById("music").play();
+        stars();
+        hearts();
+        slideshow();
+        showRing();
+        countdown();
+    }else{
+        alert("Password salah sayang 🥺");
+    }
+}
+
+function stars(){
+    for(let i=0;i<100;i++){
+        let star=document.createElement("div");
+        star.classList.add("star");
+        star.style.left=Math.random()*100+"vw";
+        star.style.top=Math.random()*100+"vh";
+        document.body.appendChild(star);
+    }
+}
+
+function hearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove();},5000);
+    },300);
+}
+
+function slideshow(){
+    var images=["foto1.jpg","foto2.jpg","foto3.jpg"];
+    var i=0;
+    setInterval(()=>{
+        i=(i+1)%images.length;
+        document.getElementById("slide").src=images[i];
+    },3000);
+}
+
+function showRing(){
+    setTimeout(()=>{
+        document.getElementById("ring").style.display="block";
+    },8000);
+}
+
+function countdown(){
+    setInterval(()=>{
+        var now=new Date().getTime();
+        var distance=birthday-now;
+        var hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+        var minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+        var seconds=Math.floor((distance%(1000*60))/1000);
+        document.getElementById("countdown").innerHTML=
+        "Menuju momen spesial: "+hours+"j "+minutes+"m "+seconds+"d";
+    },1000);
+}
+</script>
+
+</body>
+</html>
